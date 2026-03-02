@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suplementos USA — Market Intelligence para Stefano</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#0a0a0a;--s1:#111;--s2:#1a1a1a;--s3:#222;--brd:#2a2a2a;--t:#e8e8e8;--td:#777;--g:#22c55e;--gd:rgba(34,197,94,.1);--b:#3b82f6;--bd:rgba(59,130,246,.1);--o:#f59e0b;--od:rgba(245,158,11,.1);--p:#a855f7;--pd:rgba(168,85,247,.1);--r:#ef4444;--rd:rgba(239,68,68,.1);--c:#06b6d4;--cd:rgba(6,182,212,.1)}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .w{max-width:1200px;margin:0 auto;padding:0 28px}
+  a{color:var(--b);text-decoration:none}
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--brd);padding:12px 0}
+  nav .w{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  nav .w::-webkit-scrollbar{display:none}
+  nav a{font-size:12px;font-weight:500;color:var(--td);padding:6px 14px;border-radius:8px;white-space:nowrap;transition:.15s}
+  nav a:hover,nav a.active{color:var(--t);background:var(--s2)}
+  /* HERO */
+  .hero{padding:60px 0 48px;border-bottom:1px solid var(--brd)}
+  .hero .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--g);background:var(--gd);padding:5px 14px;border-radius:100px;margin-bottom:20px}
+  .hero h1{font-size:42px;font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:12px}
+  .hero h1 em{font-style:normal;color:var(--g)}
+  .hero .sub{font-size:16px;color:var(--td);max-width:700px}
+  /* SECTION */
+  section{padding:56px 0;border-bottom:1px solid var(--brd)}
+  .stag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:6px;margin-bottom:14px}
+  .stag.sg{background:var(--gd);color:var(--g)}.stag.sb{background:var(--bd);color:var(--b)}
+  .stag.so{background:var(--od);color:var(--o)}.stag.sp{background:var(--pd);color:var(--p)}
+  .stag.sr{background:var(--rd);color:var(--r)}.stag.sc{background:var(--cd);color:var(--c)}
+  h2{font-size:32px;font-weight:700;letter-spacing:-.5px;margin-bottom:8px}
+  .ssub{font-size:15px;color:var(--td);margin-bottom:32px;max-width:700px}
+  h3{font-size:20px;font-weight:600;margin-bottom:6px}
+  /* TABLE */
+  .tbl{width:100%;border-collapse:separate;border-spacing:0;border-radius:12px;overflow:hidden;border:1px solid var(--brd);margin-bottom:20px;font-size:13px}
+  .tbl th{background:var(--s2);font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--td);padding:12px 14px;text-align:left;white-space:nowrap}
+  .tbl td{padding:10px 14px;border-top:1px solid var(--brd);vertical-align:top}
+  .tbl tr:hover td{background:rgba(255,255,255,.015)}
+  .tbl .hi{color:var(--g);font-weight:700}
+  .tbl .bl{color:var(--b);font-weight:600}
+  .tbl .or{color:var(--o);font-weight:600}
+  .tbl .dim{color:var(--td)}
+  /* CARDS */
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--s1);border:1px solid var(--brd);border-radius:14px;padding:24px;transition:border-color .15s}
+  .card:hover{border-color:#444}
+  .card.feat{border-color:var(--g);background:linear-gradient(135deg,rgba(34,197,94,.03),transparent)}
+  .card .rank{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:5px;display:inline-block;margin-bottom:10px}
+  .r1{background:var(--gd);color:var(--g)}.r2{background:var(--bd);color:var(--b)}
+  .r3{background:var(--od);color:var(--o)}.r4{background:var(--pd);color:var(--p)}
+  .r5{background:var(--cd);color:var(--c)}.r6{background:rgba(255,255,255,.05);color:var(--td)}
+  .card h3{margin-bottom:2px}
+  .card .csub{font-size:12px;color:var(--td);margin-bottom:14px}
+  .card .kv{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px}
+  .card .kv>div{display:flex;flex-direction:column}
+  .card .kv .v{font-size:18px;font-weight:700}
+  .card .kv .l{font-size:10px;color:var(--td);text-transform:uppercase;letter-spacing:.5px}
+  .card .txt{font-size:13px;color:#aaa;line-height:1.6}
+  .card .txt strong{color:var(--t)}
+  /* STAT BAR */
+  .sbar{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--brd);border-radius:14px;overflow:hidden;margin-bottom:32px}
+  .sbar .si{background:var(--s1);padding:22px 16px;text-align:center}
+  .sbar .si .n{font-size:26px;font-weight:800;letter-spacing:-.5px}
+  .sbar .si .l{font-size:11px;color:var(--td)}
+  /* BRAND ROW */
+  .brand{background:var(--s1);border:1px solid var(--brd);border-radius:12px;padding:20px;margin-bottom:10px}
+  .brand .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+  .brand h4{font-size:16px;font-weight:700}
+  .brand .rev{font-size:14px;font-weight:700;color:var(--g)}
+  .brand .meta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+  .brand .meta span{font-size:12px;color:var(--td)}
+  .brand .meta span b{color:var(--t);font-weight:500}
+  .brand .prod{font-size:13px;color:#aaa;border-top:1px solid var(--brd);padding-top:10px;margin-top:6px}
+  .brand .prod strong{color:var(--t)}
+  /* CALLOUT */
+  .co{padding:16px 20px;border-radius:10px;font-size:13px;margin:16px 0}
+  .co.cg{background:var(--gd);border-left:3px solid var(--g)}
+  .co.cb{background:var(--bd);border-left:3px solid var(--b)}
+  .co.co2{background:var(--od);border-left:3px solid var(--o)}
+  .co.cr{background:var(--rd);border-left:3px solid var(--r)}
+  .co strong{font-weight:600}
+  /* RESPONSIVE */
+  @media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}.sbar{grid-template-columns:repeat(2,1fr)}}
+  @media print{body{background:#fff;color:#111}.card,.brand,.tbl th{background:#f5f5f5;border-color:#ddd}section{padding:28px 0}}
+</style>
+</head>
+<body>
+
+<nav><div class="w">
+  <a href="#leaderboard">TikTok Leaderboard</a>
+  <a href="#glp1">GLP-1 Support</a>
+  <a href="#creatina">Creatina Mujer</a>
+  <a href="#colostrum">Colostrum</a>
+  <a href="#cortisol">Cortisol/Estrés</a>
+  <a href="#seamoss">Sea Moss</a>
+  <a href="#supliful">Qué hay en Supliful</a>
+  <a href="#nosotros">Qué sentido tiene para nosotros</a>
+</div></nav>
+
+<div class="w">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tag">Market Intelligence — Marzo 2026</div>
+  <h1>Qué marcas están vendiendo,<br>qué productos, <em>y cuánto facturan</em></h1>
+  <div class="sub">Análisis profundo de las marcas de suplementos que están ganando en USA ahora mismo. Datos reales de TikTok Shop, Amazon y DTC. Preparado para Stefano.</div>
+</div>
+
+<!-- TIKTOK LEADERBOARD -->
+<section id="leaderboard">
+  <div class="stag sg">TikTok Shop USA</div>
+  <h2>Leaderboard: Top marcas de suplementos</h2>
+  <div class="ssub">Revenue real en TikTok Shop. Datos de FastMoss, Kalodata, case studies públicos. La plataforma mueve $15.8B/año en USA (+108% YoY).</div>
+
+  <table class="tbl">
+    <thead><tr>
+      <th>#</th><th>Marca</th><th>GMV TikTok Shop</th><th>Producto estrella</th><th>Precio</th><th>Formato</th><th>Afiliados</th><th>Videos</th><th>Comisión</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Goli</strong></td><td class="hi">$145.9M</td><td>Ashwagandha & Vitamin D Gummy</td><td>$15-19</td><td>Gummies</td><td>4,900+</td><td>177K</td><td>20-25% + BMW, iPhone</td></tr>
+      <tr><td>2</td><td><strong>Micro Ingredients</strong></td><td class="hi">$111.7M</td><td>Multi Collagen Peptides Powder</td><td>$31-35</td><td>Powder</td><td>24,300+</td><td>117K</td><td>~15-20%</td></tr>
+      <tr><td>3</td><td><strong>BetterAlt</strong></td><td class="hi">$100M+</td><td>Pure Himalayan Shilajit Resin</td><td>$25-35</td><td>Resin</td><td>—</td><td>—</td><td>~15-20%</td></tr>
+      <tr><td>4</td><td><strong>Arrae</strong></td><td class="or">~$50M (proj.)</td><td>MB-1 "Faux-zempic"</td><td>$65</td><td>Capsules</td><td>—</td><td>—</td><td>10-20%</td></tr>
+      <tr><td>5</td><td><strong>Lemme</strong></td><td class="or">$30M+ (16 meses)</td><td>GLP-1 Daily</td><td>$72-90</td><td>Capsules</td><td>13,000+</td><td>53K</td><td>Tiered por volumen</td></tr>
+      <tr><td>6</td><td><strong>Nello</strong></td><td class="or">$28.16M</td><td>Supercalm</td><td>$20-40</td><td>Powder sticks</td><td>37,800+</td><td>88K</td><td class="hi">30%</td></tr>
+      <tr><td>7</td><td><strong>Kind Patches</strong></td><td class="bl">$21.52M</td><td>Berberine/MB Patches</td><td>$15-30</td><td>Patches</td><td>13,760</td><td>24K</td><td>20%</td></tr>
+      <tr><td>8</td><td><strong>Bloom</strong></td><td class="bl">~$15-25M (TTS est.)</td><td>Greens & Superfoods</td><td>$27-40</td><td>Powder</td><td>4,700+</td><td>—</td><td>No público</td></tr>
+      <tr><td>9</td><td><strong>MaryRuth</strong></td><td class="bl">~$10-20M (TTS est.)</td><td>Liquid Morning Multi + Hair Growth</td><td>$35-40</td><td>Liquid</td><td>—</td><td>—</td><td>No público</td></tr>
+      <tr><td>10</td><td><strong>Beast Bites</strong></td><td class="dim">~$1M</td><td>Creatine Gummies</td><td>$30-35</td><td>Gummies</td><td>—</td><td>—</td><td>~33% creator</td></tr>
+    </tbody>
+  </table>
+
+  <div class="co cg"><strong>Dato clave:</strong> Micro Ingredients hizo $111.7M con el 99% del revenue de creadores. 75% de eso vino de LIVESTREAMS. Faceless accounts (solo manos + producto) generaron $500K+. Goli da BMWs, iPhones y $1M en cash a sus top sellers.</div>
+</section>
+
+<!-- GLP-1 -->
+<section id="glp1">
+  <div class="stag sg">Oportunidad #1 — 9.5/10</div>
+  <h2>Suplementos de Soporte GLP-1</h2>
+  <div class="ssub">23% de hogares USA tienen usuario GLP-1. 15M+ personas con receta. El mercado de soporte vale $4.1B y va a $13B. Dos ángulos: "alternativa natural" vs "complemento para usuarios de GLP-1".</div>
+
+  <div class="brand">
+    <div class="top"><h4>Lemme (Kourtney Kardashian)</h4><div class="rev">$13M/mes en TikTok Shop</div></div>
+    <div class="meta">
+      <span><b>$30M+</b> en 16 meses</span>
+      <span><b>13,000</b> afiliados</span>
+      <span><b>53,000</b> videos</span>
+      <span><b>$72/mes</b> sub, $90 retail</span>
+      <span>Canal: <b>TikTok Shop + Walmart (2,000 tiendas)</b></span>
+    </div>
+    <div class="prod"><strong>GLP-1 Daily:</strong> Eriomin lemon extract + Supresa saffron + Morosil red orange. <strong>Posicionado como "alternativa natural".</strong> 2 class action lawsuits en curso por publicidad engañosa.</div>
+  </div>
+
+  <div class="brand">
+    <div class="top"><h4>Arrae — MB-1 "Faux-zempic"</h4><div class="rev">~$100M en 5 años (total marca)</div></div>
+    <div class="meta">
+      <span><b>~$50M</b> proyectado TikTok</span>
+      <span><b>$65</b>/bote (60 caps)</span>
+      <span><b>Bootstrapped</b> hasta ser rentable</span>
+      <span>Canal: <b>DTC first + Target + GNC + TikTok</b></span>
+    </div>
+    <div class="prod"><strong>MB-1:</strong> Green Tea, African Mango (IGOB131), Cissus (CQR-300), Grains of Paradise, Probiótico. <strong>357K+ mujeres lo han usado.</strong> Marido y mujer la fundaron. Prueba que NO necesitas celebrity ni VC.</div>
+  </div>
+
+  <div class="brand">
+    <div class="top"><h4>Pendulum Therapeutics</h4><div class="rev">~$35-50M/año</div></div>
+    <div class="meta">
+      <span><b>$111-184M</b> en funding (Sequoia, Khosla)</span>
+      <span><b>$65-215</b>/mes</span>
+      <span><b>Valoración: $305M</b></span>
+      <span>Canal: <b>DTC + Amazon</b></span>
+    </div>
+    <div class="prod"><strong>GLP-1 Probiotic:</strong> Akkermansia muciniphila + Clostridium butyricum. <strong>El más respaldado científicamente.</strong> 3,000+ publicaciones. Premium extremo.</div>
+  </div>
+
+  <div class="brand">
+    <div class="top"><h4>Supergut</h4><div class="rev">+172% crecimiento anual</div></div>
+    <div class="meta">
+      <span><b>$41.2M</b> en funding</span>
+      <span><b>5,000+</b> puertas retail</span>
+      <span><b>$30</b>/producto</span>
+      <span>Canal: <b>Target + GNC + Sprouts + Amazon</b></span>
+    </div>
+    <div class="prod"><strong>GLP-1 Daily Support:</strong> Fibra prebiótica (Solnul + banana + avena + vegetal). <strong>Formato COMIDA (polvos, shakes, barritas) — único en la categoría.</strong> Ex-CEO de Vital Proteins como nueva CEO.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="brand">
+      <div class="top"><h4>Kind Patches</h4><div class="rev">$21.5M en TikTok Shop</div></div>
+      <div class="meta"><span><b>462K+</b> unidades</span><span><b>$15-30</b> por pack</span><span>Canal: <b>TikTok Shop</b></span></div>
+      <div class="prod"><strong>Berberine Patches:</strong> Parches transdérmicos. <strong>Class action lawsuit + renombrado de "GLP-1" a "berberine".</strong> Viral pero arriesgado.</div>
+    </div>
+    <div class="brand">
+      <div class="top"><h4>Replenza</h4><div class="rev">Nuevo — retail masivo</div></div>
+      <div class="meta"><span>Canal: <b>Walmart + CVS + Publix + Rite Aid</b></span></div>
+      <div class="prod"><strong>GLP-1 Support System:</strong> Tablet + polvo (22 nutrientes + colágeno + aminos). <strong>Ángulo COMPANION (para gente YA en GLP-1).</strong> Physician-formulated. La apuesta MÁS segura regulatoriamente.</div>
+    </div>
+  </div>
+
+  <div class="co cr"><strong>Alerta regulatoria:</strong> Lemme tiene 2 class actions, Kind Patches fue demandada, la ASA fue contra Arrae. El ángulo "alternativa a Ozempic" está bajo fuego. <strong>El ángulo seguro = "soporte para usuarios de GLP-1"</strong> (como Replenza, Thorne, Nature Made). Más aburrido, menos viral, pero legalmente sólido.</div>
+</section>
+
+<!-- CREATINA MUJER -->
+<section id="creatina">
+  <div class="stag sb">Oportunidad #2 — 9.0/10</div>
+  <h2>Creatina para Mujeres</h2>
+  <div class="ssub">Ventas entre mujeres +320% Q1 2025. Mujeres = segmento más grande. Gummies +1,300% en búsquedas. CAGR 25-26%. Nadie "posee" el segmento todavía.</div>
+
+  <table class="tbl">
+    <thead><tr>
+      <th>Marca</th><th>Producto</th><th>Formato</th><th>Creatina/srv</th><th>Precio</th><th>€/serving</th><th>"Para mujer"</th><th>Ingredientes extra</th><th>Certificaciones</th><th>TikTok Shop</th>
+    </tr></thead>
+    <tbody>
+      <tr><td><strong>Create Wellness</strong></td><td>Core Creatine Gummies</td><td>Gummies 90ct</td><td>4.5g Creapure</td><td>$40</td><td>$1.33</td><td class="dim">No (pero >50% mujeres)</td><td>Ninguno</td><td class="hi">NSF + Creapure</td><td>Sí</td></tr>
+      <tr><td><strong>Bloom</strong></td><td>Creatine Monohydrate</td><td>Powder 40srv</td><td>5g</td><td>$20</td><td class="hi">$0.50</td><td class="dim">No (marca mujer)</td><td>Ninguno</td><td>Third-party</td><td>No</td></tr>
+      <tr><td><strong>Wellah</strong></td><td>Pump-It-Up</td><td>Powder 50srv</td><td class="or">3g ⚠️</td><td>$30</td><td>$0.60</td><td class="hi">SÍ</td><td>Dandelion, Cranberry, D-Mannose</td><td>GMP</td><td>No</td></tr>
+      <tr><td><strong>Bold Buns</strong></td><td>Creatine Boost</td><td>Powder 60srv</td><td>5g</td><td>$40</td><td>$0.67</td><td class="hi">SÍ</td><td>Verisol Colágeno, BCAAs, Glutamina</td><td>GMP</td><td class="hi">Sí</td></tr>
+      <tr><td><strong>Old School Labs</strong></td><td>Creatine for Women</td><td>Powder 30srv</td><td>5g</td><td>$35</td><td>$1.17</td><td class="hi">SÍ</td><td>Colágeno, BCAAs, Probiótico</td><td>GMP</td><td class="hi">Sí (Top 10)</td></tr>
+      <tr><td><strong>Beast Bites</strong></td><td>Creatine Gummies</td><td>Gummies 150ct</td><td>5g Creapure</td><td>$40</td><td>$1.33</td><td class="dim">No</td><td>Ninguno</td><td>NSF + Creapure</td><td>No</td></tr>
+      <tr><td><strong>Alani Nu</strong></td><td>Creatine Monohydrate</td><td>Powder 30srv</td><td>5g</td><td>$28</td><td>$0.93</td><td class="dim">No (marca mujer)</td><td>Ninguno</td><td>Ninguna</td><td>No</td></tr>
+      <tr><td><strong>Thorne</strong></td><td>Creatine</td><td>Powder 90srv</td><td>5g</td><td>$42</td><td class="hi">$0.47</td><td class="dim">No</td><td>Ninguno</td><td class="hi">NSF Certified</td><td>No</td></tr>
+      <tr><td><strong>Transparent Labs</strong></td><td>Creatine HMB</td><td>Powder 30srv</td><td>5g</td><td>$50</td><td>$1.67</td><td class="dim">No</td><td>HMB, BioPerine, Vit D3</td><td>Informed Sport</td><td>No</td></tr>
+      <tr><td><strong>Women's Best</strong></td><td>Creatine Powder</td><td>Powder 60srv</td><td>5g Creapure</td><td>$30</td><td>$0.50</td><td class="hi">SÍ</td><td>Ninguno</td><td>Creapure</td><td>No</td></tr>
+    </tbody>
+  </table>
+
+  <div class="co co2"><strong>Escándalo gummies:</strong> NOW Foods testó 12 marcas de gummies de creatina y el 46% falló en contenido real. Beast Bites tenía 25mg en vez de 1,000mg por gummy (97.5% menos). <strong>El polvo es el formato más seguro y confiable.</strong></div>
+
+  <div class="co cg"><strong>La fórmula ganadora:</strong> 5g creatina + colágeno + anti-hinchazón + branding femenino + TikTok Shop. Bold Buns y Old School Labs lo están haciendo pero ninguno domina. <strong>El hueco: Creapure + 5g real + colágeno + anti-bloat + NSF + distribuido por una red de 400+ creadores.</strong></div>
+</section>
+
+<!-- COLOSTRUM -->
+<section id="colostrum">
+  <div class="stag so">Oportunidad #3 — 8.5/10</div>
+  <h2>Colostrum (Calostro bovino)</h2>
+  <div class="ssub">Las ventas de calostro crecieron 3,000% en 2 años ($612K → $19M). ARMRA domina pero a precio premium ($109). Nestlé (Vital Proteins) entró en 2025.</div>
+
+  <div class="brand">
+    <div class="top"><h4>ARMRA — Category King</h4><div class="rev">~$150M revenue</div></div>
+    <div class="meta">
+      <span><b>$109-119</b>/jar (120 servings)</span>
+      <span><b>Solo $8.8M</b> en inversión</span>
+      <span><b>70%</b> margen bruto DTC</span>
+      <span>Canal: <b>DTC + Amazon + Sprouts + Ulta</b></span>
+    </div>
+    <div class="prod"><strong>Immune Revival:</strong> Polvo cold-chain BioPotent. 6 sabores. <strong>Doctor-founded. 4:1 LTV:CAC. 8% conversion en algunos funnels.</strong> El benchmark de la categoría.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="brand">
+      <div class="top"><h4>Vital Proteins (Nestlé)</h4><div class="rev">$45 — Entrada gigante</div></div>
+      <div class="meta"><span><b>40% IgG</b> (el más alto)</span><span><b>$45</b>/90 caps</span><span>Canal: <b>DTC + Amazon + retail</b></span></div>
+      <div class="prod">Cápsulas. <strong>La mitad de precio que ARMRA.</strong> Nestlé entrando = señal de que la categoría es real y duradera.</div>
+    </div>
+    <div class="brand">
+      <div class="top"><h4>Miracle Moo</h4><div class="rev">$590K en 60 días (TikTok)</div></div>
+      <div class="meta"><span><b>$40</b>/bote</span><span><b>30% IgG + ImmunoLin</b></span><span>Canal: <b>TikTok Shop + Amazon + Target</b></span></div>
+      <div class="prod">Polvo + CHEWS. <strong>"#1 colostrum on TikTok." Modelo de afiliados.</strong> Mucho más barato que ARMRA.</div>
+    </div>
+    <div class="brand">
+      <div class="top"><h4>WonderCow</h4><div class="rev">Best value</div></div>
+      <div class="meta"><span><b>$20-65</b></span><span><b>30-40% IgG</b></span><span>Canal: <b>DTC + Amazon + Walmart</b></span></div>
+      <div class="prod">Polvo + cápsulas + creamer. <strong>2x más producto por dólar que ARMRA.</strong> 7ª generación de familia ganadera. Calf-First Promise.</div>
+    </div>
+    <div class="brand">
+      <div class="top"><h4>Lemme (Kardashian)</h4><div class="rev">$25-30 — nuevo</div></div>
+      <div class="meta"><span><b>Gummies $30</b> + <b>Líquido $25</b></span><span>Canal: <b>DTC + retail</b></span></div>
+      <div class="prod">Colostrum gummies (strawberry) + liposomal liquid (vanilla). <strong>Celebrity + precio bajo + formatos innovadores.</strong> Noviembre 2025.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CORTISOL -->
+<section id="cortisol">
+  <div class="stag sp">Oportunidad #4 — 8.0/10</div>
+  <h2>Cortisol / Estrés</h2>
+  <div class="ssub">Búsquedas de "cortisol" +422% en TikTok YoY. Nello fue el #1 producto de TODO TikTok Shop. La fórmula es simple y barata de replicar.</div>
+
+  <div class="brand">
+    <div class="top"><h4>Nello — Supercalm</h4><div class="rev">$28.16M total — #1 wellness TikTok Shop</div></div>
+    <div class="meta">
+      <span><b>633,900+</b> unidades (Supercalm)</span>
+      <span><b>37,800</b> afiliados</span>
+      <span><b>88,200</b> videos</span>
+      <span><b>30%</b> comisión</span>
+      <span>Canal: <b>TikTok Shop → Target (nationwide)</b></span>
+    </div>
+    <div class="prod"><strong>Supercalm ($20-40):</strong> KSM-66 Ashwagandha 300mg + Magnesio Glicinato 100mg + L-Teanina 400mg + Vitamina D3 1000IU. Powder sticks. 4 sabores. <strong>$2.43M en 10 días (abril). Un video = $100K+ en ventas.</strong></div>
+  </div>
+
+  <div class="grid2">
+    <div class="brand">
+      <div class="top"><h4>Beam — Dream Powder</h4><div class="rev">$12M funding, 230% growth</div></div>
+      <div class="meta"><span><b>$85</b> one-time / <b>$68</b> sub</span><span>Canal: <b>DTC + Amazon + retail</b></span></div>
+      <div class="prod"><strong>Sleep/Calm hot cocoa:</strong> Reishi + Magnesio + L-Teanina + Apigenina + Melatonina. <strong>Premium extremo. 93% reportan mejor sueño.</strong></div>
+    </div>
+    <div class="brand">
+      <div class="top"><h4>Moon Juice — SuperYou</h4><div class="rev">$17.9M DTC</div></div>
+      <div class="meta"><span><b>$49</b>/60 caps</span><span><b>$6.5M</b> funding</span><span>Canal: <b>DTC + Amazon + Erewhon</b></span></div>
+      <div class="prod"><strong>SuperYou:</strong> Shatavari + Ashwagandha + Rhodiola + Amla. <strong>24% cortisol reduction claim. OG de los adaptógenos (desde 2011).</strong></div>
+    </div>
+  </div>
+
+  <div class="co cg"><strong>La fórmula de Nello es pública y replicable:</strong> KSM-66 + Mag Glycinate + L-Theanine + D3. Los ingredientes son baratos. Lo que hizo la diferencia fue la distribución por afiliados (30% comisión) y el formato sticks. <strong>Pero OJO: Supliful NO tiene fórmula de cortisol.</strong> Necesitaríamos fabricante custom para esto.</div>
+</section>
+
+<!-- SEA MOSS -->
+<section id="seamoss">
+  <div class="stag sc">Oportunidad #6 — 7.0/10</div>
+  <h2>Sea Moss</h2>
+  <div class="ssub">+173% crecimiento. 1.5B views en TikTok. Sin marca dominante DTC. Pero mercado todavía pequeño ($53M) y alto riesgo de moda.</div>
+
+  <div class="grid2">
+    <div class="brand">
+      <div class="top"><h4>The Transformation Factory</h4><div class="rev">$45M+ lifetime</div></div>
+      <div class="meta"><span>Shark Tank: <b>$600K</b> (Cuban + Kevin Hart)</span><span>Canal: <b>DTC + Amazon + TikTok</b></span></div>
+      <div class="prod">Sea Moss Gel + Gummies. <strong>$500K en la primera hora de Shark Tank.</strong> Black-owned brand story.</div>
+    </div>
+    <div class="brand">
+      <div class="top"><h4>Amazon: saturado de white-label</h4><div class="rev">$18-30/bote</div></div>
+      <div class="meta"><span>Clean Nutra, Double Wood, American Standard</span></div>
+      <div class="prod"><strong>Docenas de marcas genéricas</strong> vendiendo cápsulas de sea moss + bladderwrack a $18-25. Competición por precio. Difícil diferenciarse.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPLIFUL -->
+<section id="supliful">
+  <div class="stag so">Catálogo Supliful</div>
+  <h2>Qué podemos vender mañana (dropship)</h2>
+  <div class="ssub">Sin inventario, sin riesgo. Tu etiqueta. 250+ SKUs. Integración nativa con TikTok Shop (48h fulfillment). $29/mes.</div>
+
+  <table class="tbl">
+    <thead><tr><th>Categoría</th><th>Producto en Supliful</th><th>Formato</th><th>Specs</th><th>¿Competitivo?</th></tr></thead>
+    <tbody>
+      <tr><td class="hi">Creatina</td><td>Creatine Monohydrate Powder</td><td>Powder 120srv</td><td>Unflavored only</td><td class="or">Limitado — solo 1 SKU, sin gummies, sin sabores, sin Creapure</td></tr>
+      <tr><td class="hi">Colostrum</td><td>Colostrum Capsules (500mg, 30% IgG, 60ct)</td><td>Capsules</td><td>30% IgG</td><td class="hi">Sí — competitivo con Double Wood/budget brands</td></tr>
+      <tr><td class="hi">Colostrum</td><td>Colostrum Powder (2,300mg, 25% IgG)</td><td>Powder</td><td>25% IgG, 69g</td><td class="hi">Sí — undercut ARMRA masivamente</td></tr>
+      <tr><td>Sea Moss</td><td>Sea Moss Capsules (Irish Moss + Bladderwrack + Burdock + BioPerine)</td><td>Capsules 60ct</td><td>Vegan</td><td class="bl">OK — pero Amazon ya saturado de esto</td></tr>
+      <tr><td>Ashwagandha</td><td>Ashwagandha Capsules + Ashwagandha Gummies</td><td>Caps / Gummies</td><td>Root + Black Pepper / Root + D3</td><td class="bl">OK — pero NO es fórmula cortisol completa</td></tr>
+      <tr><td>Sleep</td><td>Sleep Well Gummies</td><td>Gummies</td><td>Melatonin-based</td><td class="dim">Genérico</td></tr>
+    </tbody>
+  </table>
+
+  <div class="co co2"><strong>Lo que Supliful NO tiene:</strong> Fórmula cortisol tipo Nello (KSM-66 + Mag + L-Theanine), creatina gummies, creatina con sabor, GLP-1 support, colágeno combinado con creatina. Para estas categorías necesitamos fabricante custom (Fase 3).</div>
+  <div class="co cg"><strong>Lo que SÍ podemos lanzar mañana:</strong> Colostrum capsules/powder con etiqueta propia a precio agresivo ($25-35 vs $109 de ARMRA) + Sea Moss capsules + Ashwagandha gummies. El colostrum es la mejor opción dropship porque el margen entre ARMRA ($109) y nuestro coste es enorme.</div>
+</section>
+
+<!-- QUÉ SENTIDO TIENE PARA NOSOTROS -->
+<section id="nosotros">
+  <div class="stag sg">Análisis</div>
+  <h2>Qué tiene más sentido para nosotros</h2>
+  <div class="ssub">Cruzamos las oportunidades con nuestra ventaja (red de 400+ creadores, expertise TikTok Shop, sistema de guiones) y las limitaciones (budget, Supliful para validar, invite-only).</div>
+
+  <div class="grid3" style="margin-bottom:24px">
+    <div class="card feat">
+      <div class="rank r1">MEJOR OPCIÓN DROPSHIP</div>
+      <h3>Colostrum</h3>
+      <div class="csub">Supliful lo tiene. ARMRA cobra $109. Nosotros a $30-40.</div>
+      <div class="txt">
+        <strong>Por qué:</strong> Supliful tiene colostrum capsules (30% IgG) y powder (25% IgG) listos. ARMRA cobra $109 — el gap de precio es BRUTAL. Miracle Moo hizo $590K en 60 días en TikTok con colostrum. Vital Proteins (Nestlé) entró a $45 — validando la categoría. UGC fácil: "morning routine", inmunidad, gut health. <strong>Podemos lanzar en 2 semanas a $30-40 y undercut al mercado entero.</strong>
+      </div>
+    </div>
+    <div class="card">
+      <div class="rank r2">MEJOR OPCIÓN CUSTOM</div>
+      <h3>Creatina Mujer</h3>
+      <div class="csub">Necesita fabricante. Pero el hueco es enorme.</div>
+      <div class="txt">
+        <strong>Por qué:</strong> +320% crecimiento en mujeres. Nadie domina. Solo 4 marcas son explícitamente "para mujer". Wellah solo da 3g (subdosificado). Las gummies tienen escándalo de contenido real. <strong>Una creatina 5g + colágeno + anti-bloat en polvo con branding femenino, en TikTok Shop, con 400 creadores = oportunidad brutal.</strong> Pero necesita fabricante custom (MOQ 300-1,000 uds, $5-15K).
+      </div>
+    </div>
+    <div class="card">
+      <div class="rank r3">OPCIÓN AGRESIVA</div>
+      <h3>GLP-1 Support</h3>
+      <div class="csub">El mercado más grande pero más riesgo regulatorio.</div>
+      <div class="txt">
+        <strong>Por qué:</strong> $4.1B y creciendo. 23% de hogares USA. Lemme hizo $13M en 1 mes. <strong>Pero:</strong> class actions contra Lemme y Kind Patches. FDA apretando. TikTok prohíbe claims de peso. <strong>El ángulo "companion" (proteína + vitaminas para usuarios de GLP-1) es más seguro que "alternativa natural".</strong> Supliful NO tiene productos GLP-1 específicos.
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-bottom:16px">Nuestra ventaja vs el mercado</h3>
+  <table class="tbl">
+    <thead><tr><th>Lo que ellos hacen</th><th>Lo que nosotros ya tenemos</th></tr></thead>
+    <tbody>
+      <tr><td>Micro Ingredients: 24,300 afiliados → $111.7M (99% de creadores)</td><td><strong>400+ creadores entrenados</strong> listos para producir UGC</td></tr>
+      <tr><td>Goli: seedeó 4,900 creadores con producto gratis</td><td><strong>Sistema de 30 guiones/semana</strong> para 5 marcas</td></tr>
+      <tr><td>Nello: 37,800 afiliados, 88,200 videos, 30% comisión</td><td><strong>Feedback de video con IA</strong> ($0.01/video) para mejorar calidad</td></tr>
+      <tr><td>Bloom: 4,700 creators, 12B views (6 años construyendo)</td><td><strong>Comunidades Discord activas</strong> (6 servidores)</td></tr>
+      <tr><td>Lemme: $390K en adquirir 13,000 creadores</td><td><strong>Conexión directa con TikTok</strong> desde VIUTY (500K€+ ventas)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="co cg"><strong>Resumen para la decisión:</strong><br><br>
+  <strong>1. Colostrum vía Supliful (2 semanas, ~$4K)</strong> = Validar demanda con 0 riesgo de inventario. Producto ya existe en Supliful. ARMRA deja un gap de precio enorme.<br><br>
+  <strong>2. Creatina Mujer vía fabricante (8-12 semanas, ~$10-15K)</strong> = La categoría con más crecimiento (+320%). Necesita inversión pero el hueco competitivo es brutal. Nadie tiene 5g + colágeno + anti-bloat + TikTok Shop + red de creadores.<br><br>
+  <strong>3. GLP-1 Support (evaluar después)</strong> = El mercado más grande pero el más arriesgado regulatoriamente. Mejor esperar a que se asiente el polvo legal.
+  </div>
+</section>
+
+</div>
+
+<div style="padding:40px 28px;text-align:center;color:var(--td);font-size:12px;border-top:1px solid var(--brd);max-width:1200px;margin:0 auto">
+  <strong style="color:var(--t)">Viral Makers</strong> · Preparado por Yago · Marzo 2026 · Todos los datos con fuentes verificables en <code>suplementos-oportunidades-USA.md</code>
+</div>
+
+</body>
+</html>
